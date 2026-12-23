@@ -12,6 +12,8 @@ manifest:
       url-base: https://github.com/beekeeb
     - name: douglasalbert
       url-base: https://github.com/douglasalbert
+    - name: amgskobo
+      url-base: https://github.com/amgskobo
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -32,5 +34,8 @@ manifest:
     - name: zmk-input-zoom
       remote: douglasalbert
       revision: 15fbc03e90d55b30b463afab46cdbcb5bf4a8e09 # fork of beekeeb@91bbe0c: guard driver body to fix unused-variable warning
+    - name: zmk-input-inertia
+      remote: amgskobo
+      revision: 8d973612474c6c65d6f83917a9d677f12e1ea827
   self:
     path: config

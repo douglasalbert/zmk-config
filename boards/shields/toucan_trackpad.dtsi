@@ -49,6 +49,29 @@
                        <&kp LC(LG(DOWN))>, <&kp LC(LG(LEFT))>;
 #endif
         };
+
+        zip_inertia: zip_inertia {
+            compatible = "zmk,input-processor-inertia";
+            status = "disabled";        // enabled on the left (central) half only
+            #input-processor-cells = <0>;
+
+            // >= 2x sensor polling interval (Azoteq TPS43 active ~10-15ms + BLE split jitter)
+            trigger-ms = <35>;
+
+            // Scroll-only inertia (macOS trackpad feel): disable cursor coasting while
+            // still letting pointer movement immediately cancel active scroll inertia.
+            move-decay-factor-int = <0>;
+            move-report-interval-ms = <35>;
+            move-threshold-start = <32767>;
+            move-threshold-stop = <1>;
+
+            // Scroll inertia (operates after zip_scroll_scaler 1/20)
+            scroll-decay-factor-int = <85>;
+            scroll-report-interval-ms = <65>;
+            scroll-threshold-start = <2>;
+            scroll-threshold-stop = <0>;
+            cancel-scroll-inertia-on-ctrl;
+        };
     };
 
     split_inputs {
@@ -67,13 +90,14 @@
         device = <&trackpad_split>;
         input-processors = <&zip_xy_scaler 100 100>, <&zip_scroll_scaler 1 20>,
                            <&zip_zoom_mapper>, <&is_touching_processor>,
-                           <&swipe_button_mapper>;
+                           <&swipe_button_mapper>, <&zip_inertia>;
         scroller {
             layers = <1 2>;             // NAV, NUM
             input-processors = <
                 &zip_xy_to_scroll_mapper
                 &zip_scroll_scaler 1 20
                 &zip_scroll_transform INPUT_TRANSFORM_X_INVERT
+                &zip_inertia
             >;
         };
     };
